@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luật Dầu khí 2026 — Dashboard tác động PVN, PVD & PVS</title>
+<style>
+:root{
+  --bg:#f5f1e8; --panel:#fffdf8; --ink:#142033; --muted:#687386; --navy:#0d2d57;
+  --blue:#145a9c; --green:#19764f; --green2:#2f9d69; --orange:#db7d1f; --red:#b74c3c;
+  --line:#d9d5cc; --soft:#ece8df; --pvd:#164d8f; --pvs:#1d7c4f; --shadow:0 10px 30px rgba(34,42,58,.08);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
+a{color:inherit} .wrap{max-width:1440px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#fffaf0 0%,#f2eadb 55%,#e8eef4 100%);border:1px solid #d6d1c7;border-radius:24px;padding:30px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-130px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#276ba128 0%,transparent 68%)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--orange);text-transform:uppercase}.hero h1{font-size:clamp(30px,4.2vw,62px);line-height:1.02;margin:8px 0 12px;color:var(--navy);max-width:1050px}.hero h2{font-size:clamp(18px,2vw,28px);margin:0;color:var(--green);font-weight:800}.meta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #c8c3ba;background:#ffffffb8;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}.hero-thesis{margin-top:22px;max-width:1040px;background:#fffdf8d9;border-left:5px solid var(--orange);padding:16px 18px;border-radius:12px;font-size:17px}.hero-thesis strong{color:var(--navy)}
+.tabs{position:sticky;top:0;z-index:30;margin:18px 0;background:#f5f1e8e8;backdrop-filter:blur(12px);padding:8px 0;display:flex;gap:8px;overflow:auto}.tabbtn{white-space:nowrap;border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:999px;font-weight:800;color:#495468;cursor:pointer}.tabbtn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.tab{display:none}.tab.active{display:block}.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(34,42,58,.04)}.card h3{margin:0 0 8px;color:var(--navy);font-size:18px}.card p{margin:6px 0}.section-title{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:28px 0 12px}.section-title h2{margin:0;font-size:28px;color:var(--navy)}.section-title p{margin:0;color:var(--muted);max-width:760px}.metric{font-size:34px;font-weight:900;color:var(--navy);letter-spacing:-.02em}.metric.green{color:var(--green)}.metric.orange{color:var(--orange)}.metric.red{color:var(--red)}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800}.note{font-size:12px;color:var(--muted)}
+.callout{padding:15px 17px;border-radius:15px;background:#eef5f2;border:1px solid #cfe3d9}.callout.warn{background:#fff4e8;border-color:#f1d4b4}.callout.red{background:#fff0ed;border-color:#e6c2ba}.callout strong{color:var(--navy)}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:center}.flow .node{background:var(--panel);border:1px solid var(--line);padding:14px 10px;border-radius:15px;text-align:center;min-height:98px;display:flex;flex-direction:column;justify-content:center}.flow .arrow{text-align:center;font-size:24px;color:var(--orange);font-weight:900}.node b{color:var(--navy)}
+.authority-row{display:grid;grid-template-columns:250px 1fr 110px;gap:12px;align-items:center;margin:13px 0}.barbox{height:22px;background:#ebe7de;border-radius:999px;overflow:hidden}.bar{height:100%;border-radius:999px;transition:.5s}.bar.gov{background:#5f6f82}.bar.min{background:#407f9f}.bar.pvn{background:var(--green2)}.delta{font-weight:900;text-align:right}.delta.down{color:var(--green)}.delta.up{color:var(--green)}
+.policy{cursor:pointer;transition:.2s}.policy:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.policy .num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:10px}.policy .detail{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;color:#485467}.policy.open .detail{display:block}
+.compare{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:15px}.compare th,.compare td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.compare tr:last-child td{border-bottom:0}.compare th{background:#f0ede6;color:var(--navy);font-size:13px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:900}.b-old{background:#e8edf3;color:#39506b}.b-new{background:#e8f5ed;color:var(--green)}.b-risk{background:#fff0ed;color:var(--red)}
+.timeline{position:relative;margin:18px 0 8px}.years{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:9px}.years div{text-align:center;font-size:12px;color:var(--muted);font-weight:800}.lane{display:grid;grid-template-columns:190px repeat(5,1fr);gap:6px;align-items:center;margin:8px 0}.lane-name{font-weight:800;color:var(--navy)}.cell{height:36px;background:#ece9e2;border-radius:8px}.cell.on.pvd{background:#dce8f6;border:1px solid #bad0e9}.cell.on.pvs{background:#dcefe5;border:1px solid #b9dfc9}.cell.on.pvn{background:#f8e5cf;border:1px solid #efc998}.cell.milestone{position:relative}.cell.milestone:after{content:"●";position:absolute;right:8px;top:6px;color:var(--orange);font-size:17px}.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filterbar button{border:1px solid var(--line);background:white;padding:7px 10px;border-radius:10px;font-weight:800;cursor:pointer}.filterbar button.on{background:var(--navy);color:white}.project-row.hidden{display:none}
+.company-head{display:flex;gap:14px;align-items:center}.logo-circle{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}.logo-circle.pvd{background:var(--pvd)}.logo-circle.pvs{background:var(--pvs)}.score{display:flex;gap:3px}.star{color:#d6d3cc}.star.on.pvd{color:var(--pvd)}.star.on.pvs{color:var(--pvs)}
+.driver{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--soft)}.driver:last-child{border-bottom:0}.driver .impact{font-weight:900;text-align:right}.impact.high{color:var(--green)}.impact.med{color:var(--orange)}
+.slider-card input[type=range]{width:100%}.slider-row{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;margin:13px 0}.outbox{background:#f1eee7;border-radius:14px;padding:15px;margin-top:13px}.outnum{font-size:40px;font-weight:900;color:var(--navy)}
+.matrix{display:grid;grid-template-columns:150px repeat(4,1fr);gap:6px}.matrix>div{padding:11px;border-radius:10px;background:#f2efe8}.matrix .head{background:var(--navy);color:#fff;font-weight:800;text-align:center}.matrix .name{font-weight:900;color:var(--navy)}.heat1{background:#edf2f5!important}.heat2{background:#e8f2ec!important}.heat3{background:#cce7d7!important}.heat4{background:#9fd2b5!important}.heat5{background:#6db88e!important;color:#0b3d28;font-weight:900}
+.risk{border-left:5px solid var(--red)}.source{padding:12px 0;border-bottom:1px solid var(--soft)}.source:last-child{border-bottom:0}.source a{color:var(--blue);font-weight:800;text-decoration:none}.source a:hover{text-decoration:underline}.src-tag{font-size:11px;font-weight:900;color:#fff;background:#6d7988;border-radius:7px;padding:3px 6px;margin-right:5px}
+.footer{padding:26px 4px 50px;color:var(--muted);font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.dot.pvd{background:var(--pvd)}.dot.pvs{background:var(--pvs)}.dot.pvn{background:var(--orange)}
+
+.source-inline{margin-top:10px;padding:9px 12px;border-left:3px solid #8d98a6;background:#f3f1eb;border-radius:8px;font-size:11.5px;color:var(--muted)}
+.source-inline a{color:var(--blue);font-weight:750;text-decoration:none}.source-inline a:hover{text-decoration:underline}
+.term{border-bottom:1px dotted #8b94a3;cursor:help}.subtle{color:var(--muted)}
+.company-card{position:relative;overflow:hidden}.company-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green2)}
+.company-card.low:before{background:#aab1ba}.company-card.med:before{background:var(--orange)}.company-card.high:before{background:var(--green)}
+.directness{display:flex;align-items:center;gap:7px;margin:8px 0 10px}.directness .bars{display:flex;gap:3px}.directness i{width:17px;height:6px;border-radius:999px;background:#ddd9d0}.directness i.on{background:var(--green)}
+
+@media(max-width:1000px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}.authority-row{grid-template-columns:1fr}.delta{text-align:left}.lane{grid-template-columns:140px repeat(5,1fr)}.matrix{grid-template-columns:110px repeat(4,1fr);font-size:12px}}
+@media(max-width:680px){.wrap{padding:10px}.hero{padding:23px 20px}.g4,.g3,.g2{grid-template-columns:1fr}.section-title{display:block}.lane{grid-template-columns:110px repeat(5,1fr);font-size:11px}.driver{grid-template-columns:1fr}.driver .impact{text-align:left}.matrix{overflow-x:auto;display:grid;grid-template-columns:105px repeat(4,120px)}.compare{font-size:12px}.years{font-size:10px}}
+@media print{.tabs,.filterbar,.slider-card input{display:none!important}.tab{display:block!important}.tab:not(:first-of-type){page-break-before:always}.card{box-shadow:none}.hero{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">Bảng phân tích đầu tư · 24/08/2026</div>
+    <h1>LUẬT DẦU KHÍ 2026</h1>
+    <h2>Từ tháo gỡ điểm nghẽn pháp lý đến một chu kỳ đầu tư dài hơn cho ngành dầu khí — dịch vụ hưởng lợi trước, sản lượng và hạ tầng hưởng lợi sau</h2>
+    <div class="meta">
+      <span class="pill">Quốc hội thông qua: 23/08/2026</span>
+      <span class="pill">Hiệu lực: 01/03/2027</span>
+      <span class="pill">12 chương · 62 điều</span>
+      <span class="pill">473/475 đại biểu tán thành</span>
+    </div>
+    <div class="hero-thesis"><strong>Luận điểm chính:</strong> Luật mới không làm lợi nhuận ngành tăng ngay lập tức. Giá trị lớn nhất là <strong>tăng khả năng một phát hiện dầu khí đi được từ tài nguyên → quyết định đầu tư → ký hợp đồng dịch vụ → khai thác thương mại</strong>. Vì vậy, tác động nên được nhìn theo chu kỳ đầu tư 2027–2030+ và khả năng bổ sung dự án mới, thay vì quy toàn bộ khối lượng công việc hiện tại cho Luật 2026.</div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tabbtn active" data-tab="overview">Tổng quan</button>
+    <button class="tabbtn" data-tab="law">Khung chính sách</button>
+    <button class="tabbtn" data-tab="pipeline">Dòng dự án</button>
+    <button class="tabbtn" data-tab="pvd">PVD</button>
+    <button class="tabbtn" data-tab="pvs">PVS</button>
+    <button class="tabbtn" data-tab="sector">Các DN khác</button>
+    <button class="tabbtn" data-tab="risks">Rủi ro</button>
+  </nav>
+
+  <main>
+    <section class="tab active" id="overview">
+      <div class="section-title"><h2>1. Điều gì thực sự thay đổi?</h2><p>Luật 2026 tác động chủ yếu vào <b>tốc độ ra quyết định</b>, <b>khả năng thương mại hóa mỏ khó</b> và <b>phạm vi hoạt động mới</b>. Đây là thay đổi ở “đầu nguồn” của chu kỳ đầu tư, nên tác động tài chính thường đến theo độ trễ.</p></div>
+      <div class="grid g4">
+        <div class="card"><div class="label">Phân quyền cho Petrovietnam</div><div class="metric green">12 → 52</div><p>Số nhóm nội dung được giao cho Petrovietnam tăng mạnh theo phương án phân quyền được trình Quốc hội. Ý nghĩa không phải PVN “tự quyết mọi việc”, mà là nhiều quyết định chuyên môn và quản lý hợp đồng được đưa gần hơn tới đơn vị trực tiếp triển khai.</p></div>
+        <div class="card"><div class="label">Cấp trung ương</div><div class="metric">26 → 13</div><p>Số nội dung thuộc Quốc hội, Chính phủ và Thủ tướng giảm khoảng một nửa. Nếu được triển khai đúng tinh thần của luật, thời gian chờ giữa các bước phê duyệt có thể ngắn hơn.</p></div>
+        <div class="card"><div class="label">Bộ và cơ quan quản lý</div><div class="metric">28 → 10</div><p>Giảm số nội dung phải xử lý ở cấp bộ/ngành. Với dự án dầu khí có vòng đời dài, việc giảm một vòng phê duyệt có giá trị kinh tế vì hạn chế thời gian vốn bị “treo” trước khi dự án tạo dòng tiền.</p></div>
+        <div class="card"><div class="label">Kế hoạch đầu tư PVN 2026</div><div class="metric orange">105,8</div><p>nghìn tỷ đồng. Quy mô đầu tư lớn cho thấy chu kỳ dự án đã tăng tốc từ trước khi Luật 2026 có hiệu lực; luật mới chủ yếu giúp duy trì và bổ sung dự án cho các năm sau.</p></div>
+      </div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card"><h3>① Mỏ khó có thêm cơ hội được phát triển</h3><p>Luật bổ sung cơ chế cho <b>mỏ cận biên</b> (mỏ có tài nguyên nhưng hiệu quả kinh tế thấp) và <b>gia tăng thu hồi dầu — EOR</b> (các biện pháp kỹ thuật để khai thác thêm dầu từ mỏ đang suy giảm). Khi tỷ lệ chi phí được thu hồi tốt hơn, một số dự án trước đây chưa đạt ngưỡng hiệu quả có thể được xem xét lại.</p></div>
+        <div class="card"><h3>② Thời gian phê duyệt trở thành một biến số kinh tế</h3><p>Dầu khí là ngành có vốn đầu tư lớn và thời gian chuẩn bị nhiều năm. Chậm phê duyệt không chỉ là vấn đề thủ tục: nó làm tăng chi phí vốn, rủi ro trượt giá thiết bị và có thể khiến dự án bỏ lỡ chu kỳ giá dầu/khí thuận lợi. Phân quyền mạnh hơn vì vậy có thể cải thiện hiệu quả dự án ngay cả khi ưu đãi thuế không thay đổi.</p></div>
+        <div class="card"><h3>③ Mở thêm không gian dịch vụ ngoài khai thác truyền thống</h3><p>Luật tạo hành lang cho <b>CCS — thu giữ và lưu trữ CO₂</b> và các công trình năng lượng ngoài khơi. Điều này mở rộng <b>TAM — tổng quy mô thị trường dịch vụ mà doanh nghiệp có thể tiếp cận</b> cho các đơn vị có năng lực khoan, đường ống, chế tạo và vận hành ngoài khơi.</p></div>
+      </div>
+      <div class="source-inline"><b>Nguồn:</b> <a href="https://www.pvn.vn/tin-tuc/700e6ac3-7241-4d7d-82c0-5f6efb50ef36?page=1" target="_blank">Petrovietnam — Quốc hội thông qua Luật Dầu khí (sửa đổi)</a> · <a href="https://www.pvn.vn/en/dbqh-le-ngoc-son-can-phan-dinh-ro-nhiem-vu-chinh-tri-va-hoat-dong-san-xuat-kinh-doanh-cua-petrovietnam-34756" target="_blank">Petrovietnam — nội dung phân quyền</a> · <a href="https://www.pvn.vn/tong-giam-doc-petrovietnam-le-manh-cuong-petrovietnam-quyet-tam-thuc-hien-muc-tieu-tang-truong-hai-con-so-trong-nam-2026-34341" target="_blank">Petrovietnam — kế hoạch đầu tư 2026</a>.</div>
+
+      <div class="section-title"><h2>2. Luật truyền dẫn sang lợi nhuận như thế nào?</h2><p>Luật không tạo doanh thu trực tiếp. Tác động đi qua nhiều bước: cải thiện hiệu quả dự án → tăng xác suất ra quyết định đầu tư → phát sinh hợp đồng dịch vụ → hình thành sản lượng và dòng tiền.</p></div>
+      <div class="flow">
+        <div class="node"><b>Ưu đãi + phân quyền</b><span class="note">Giảm chi phí và thời gian chờ</span></div><div class="arrow">→</div>
+        <div class="node"><b>Hiệu quả dự án tốt hơn</b><span class="note">Tỷ suất hoàn vốn nội bộ (IRR) cải thiện</span></div><div class="arrow">→</div>
+        <div class="node"><b>FDP / FID nhanh hơn</b><span class="note">Kế hoạch phát triển mỏ / quyết định đầu tư cuối cùng</span></div><div class="arrow">→</div>
+        <div class="node"><b>Khoan + EPCI</b><span class="note">Thiết kế, mua sắm, xây dựng/chế tạo và lắp đặt</span></div>
+      </div>
+      <div class="flow" style="margin-top:10px">
+        <div class="node"><b>Dòng dầu / khí đầu tiên</b><span class="note">Bắt đầu khai thác thương mại</span></div><div class="arrow">→</div>
+        <div class="node"><b>Khí – điện – chế biến</b><span class="note">Tăng sản lượng qua hạ tầng trung và hạ nguồn</span></div><div class="arrow">→</div>
+        <div class="node"><b>Dòng tiền tái đầu tư</b><span class="note">Tạo nguồn lực cho chu kỳ thăm dò tiếp theo</span></div><div class="arrow">→</div>
+        <div class="node"><b>Bổ sung khối lượng công việc</b><span class="note">Kéo dài chu kỳ 2027–2030+</span></div>
+      </div>
+      <div class="source-inline"><b>Giải thích thuật ngữ:</b> <b>FDP</b> = kế hoạch phát triển mỏ; <b>FID</b> = quyết định đầu tư cuối cùng; <b>EPCI</b> = thiết kế – mua sắm – xây dựng/chế tạo – lắp đặt. Đây là sơ đồ truyền dẫn phân tích, không phải dự báo doanh thu.</div>
+
+      <div class="section-title"><h2>3. Lưu ý khi đọc tác động lên cổ phiếu</h2></div>
+      <div class="grid g3">
+        <div class="callout"><strong>Không quy toàn bộ khối lượng công việc hiện tại cho Luật 2026.</strong><br>Lô B – Ô Môn, Lạc Đà Vàng và Sư Tử Trắng 2B đã đi vào triển khai trước ngày luật có hiệu lực. Giá trị của luật nằm nhiều hơn ở việc <b>bổ sung và kéo dài danh mục dự án sau 2027</b>.</div>
+        <div class="callout"><strong>PVD nhạy nhất với số giếng thực sự được khoan.</strong><br>Khi số chiến dịch khoan tăng trong lúc hiệu suất sử dụng giàn cao, doanh thu giàn và dịch vụ giếng khoan có đòn bẩy hoạt động lớn. Ngược lại, giá thuê giàn giảm hoặc giàn trống việc sẽ phản ánh khá nhanh vào lợi nhuận.</div>
+        <div class="callout"><strong>PVS có phạm vi hưởng lợi rộng hơn.</strong><br>PVS không chỉ phụ thuộc số giếng khoan mà còn có công việc thiết kế – chế tạo – lắp đặt, kho nổi, vận hành bảo dưỡng, năng lượng ngoài khơi và CCS. Vì vậy chu kỳ hưởng lợi có thể dài hơn, nhưng biên lợi nhuận của từng hợp đồng vẫn là biến số quan trọng.</div>
+      </div>
+      <div class="source-inline"><b>Nguồn theo dõi:</b> <a href="https://www.pvdrilling.com.vn/pv-drilling-hoan-thanh-vuot-ke-hoach-6-thang-dau-nam-2026" target="_blank">PV Drilling — hoạt động 6T2026</a> · <a href="https://www.ptsc.com.vn/Data/Sites/1/media/codong/2026/BCTN25%20Annual%20Report%202025.pdf" target="_blank">PTSC — Báo cáo thường niên 2025</a>.</div>
+    </section>
+
+    <section class="tab" id="law">
+      <div class="section-title"><h2>Khung chính sách 2026 — những thay đổi có tác động đến hiệu quả dự án</h2><p>Nhấn vào từng thẻ để xem cơ chế tác động. Trọng tâm là phân biệt <b>điểm mới thật sự</b> với các ưu đãi đã tồn tại từ Luật Dầu khí 2022.</p></div>
+      <div class="grid g3">
+        <div class="card policy" onclick="this.classList.toggle('open')"><div class="num">1</div><h3>Phân cấp và rút ngắn tầng phê duyệt</h3><p>Petrovietnam được giao thêm thẩm quyền đối với nhiều nội dung chuyên môn, lựa chọn nhà thầu và quản lý hợp đồng dầu khí.</p><div class="detail"><b>Ý nghĩa kinh tế:</b> dự án dầu khí có vốn đầu tư lớn và thời gian chuẩn bị dài. Mỗi năm chậm có thể làm tăng chi phí vốn, chi phí thiết bị và rủi ro thị trường. Do đó, rút ngắn thời gian từ phát hiện tài nguyên đến phê duyệt phát triển mỏ có thể cải thiện hiệu quả dự án ngay cả khi giá dầu không đổi.</div></div>
+        <div class="card policy" onclick="this.classList.toggle('open')"><div class="num">2</div><h3>Linh hoạt hơn trong quản lý hợp đồng dầu khí</h3><p>Hoàn thiện cơ chế gia hạn hợp đồng, gia hạn giai đoạn thăm dò, giữ lại diện tích có phát hiện khí và xử lý hợp nhất/mở rộng diện tích hợp đồng.</p><div class="detail"><b>Ý nghĩa kinh tế:</b> một phát hiện dầu khí chưa chắc có thể phát triển ngay, đặc biệt với khí khi phải chờ đường ống hoặc khách hàng tiêu thụ. Cơ chế linh hoạt hơn giúp tránh tình trạng tài nguyên có giá trị nhưng mất cơ hội thương mại hóa vì hết thời hạn hoặc bị chia cắt bởi ranh giới hợp đồng.</div></div>
+        <div class="card policy" onclick="this.classList.toggle('open')"><div class="num">3</div><h3>Cơ chế bổ sung cho mỏ cận biên và gia tăng thu hồi dầu</h3><p>Trong một số trường hợp, dự án mỏ cận biên hoặc áp dụng giải pháp gia tăng thu hồi dầu có thể được đề xuất tăng mức thu hồi chi phí tối đa thêm không quá 10% so với mức đang áp dụng.</p><div class="detail"><b>“Thu hồi chi phí” là gì?</b> Đây là phần doanh thu/sản lượng mà nhà thầu được dùng để bù lại các chi phí dầu khí hợp lệ trước khi phân chia phần lợi nhuận. Tăng trần thu hồi chi phí giúp dòng tiền về sớm hơn, đặc biệt hữu ích cho mỏ nhỏ, mỏ khó hoặc mỏ đã suy giảm.</div></div>
+        <div class="card policy" onclick="this.classList.toggle('open')"><div class="num">4</div><h3>Mở rộng phạm vi sang công trình năng lượng ngoài khơi</h3><p>Khung pháp lý được mở rộng để tận dụng hạ tầng, năng lực kỹ thuật và chuỗi dịch vụ ngoài khơi cho các hoạt động năng lượng liên quan.</p><div class="detail"><b>Ý nghĩa với doanh nghiệp dịch vụ:</b> năng lực chế tạo chân đế, trạm ngoài khơi, kéo rải cáp, lắp đặt và vận hành có thể được sử dụng ngoài dự án dầu khí truyền thống. PVS là doanh nghiệp có vị thế rõ nhất ở nhóm này, nhưng dự án thực tế vẫn phụ thuộc cơ chế đầu tư và hợp đồng cụ thể.</div></div>
+        <div class="card policy" onclick="this.classList.toggle('open')"><div class="num">5</div><h3>Thiết lập khung pháp lý cho CCS</h3><p><b>CCS</b> là thu giữ và lưu trữ CO₂: CO₂ được thu gom, vận chuyển và bơm vào cấu trúc địa chất phù hợp để lưu trữ lâu dài.</p><div class="detail"><b>Ý nghĩa kinh tế:</b> luật cho phép xử lý chi phí CCS trong cơ chế thu hồi chi phí dầu khí và quy định cách xử lý doanh thu tín chỉ carbon. Về dài hạn, điều này có thể tạo nhu cầu mới cho khảo sát địa chất, khoan giếng bơm ép, đường ống, cải hoán giàn và giám sát lưu trữ.</div></div>
+        <div class="callout warn"><strong>Lưu ý khi diễn giải:</strong><br>Các mức <b>thuế thu nhập doanh nghiệp 25% · thuế xuất khẩu dầu thô 5% · mức thu hồi chi phí tối đa 80%</b> đối với hợp đồng thuộc diện ưu đãi đặc biệt <b>đã có từ Luật Dầu khí 2022</b>. Vì vậy, không nên xem toàn bộ “25% / 5% / 80%” là ưu đãi mới của năm 2026. Điểm mới đáng theo dõi hơn là <b>cơ chế bổ sung cho mỏ cận biên, gia tăng thu hồi dầu, CCS và việc phân quyền được thực thi ra sao</b>.</div>
+      </div>
+      <div class="source-inline"><b>Nguồn:</b> <a href="https://petrovietnam.petrotimes.vn/quoc-hoi-thong-qua-luat-dau-khi-sua-doi-744861-744861.html" target="_blank">PetroTimes — Luật Dầu khí (sửa đổi) được thông qua</a> · <a href="https://vnexpress.net/quoc-hoi-chot-loat-uu-dai-nham-tang-thu-hut-dau-tu-dau-khi-5112341.html" target="_blank">VnExpress — cơ chế mỏ cận biên, gia tăng thu hồi và CCS</a> · <a href="https://www.pvn.vn/tin-tuc/700e6ac3-7241-4d7d-82c0-5f6efb50ef36?page=2" target="_blank">Petrovietnam — khung pháp lý CCS</a>.</div>
+
+      <div class="section-title"><h2>Phân quyền: vì sao quan trọng hơn việc chỉ “giảm giấy tờ”?</h2></div>
+      <div class="card">
+        <div class="authority-row"><div><b>Quốc hội / Chính phủ / Thủ tướng</b><div class="note">Số nội dung quyết định</div></div><div class="barbox"><div class="bar gov" style="width:50%"></div></div><div class="delta down">26 → 13</div></div>
+        <div class="authority-row"><div><b>Bộ Công Thương và các bộ/ngành</b><div class="note">Số nội dung quyết định</div></div><div class="barbox"><div class="bar min" style="width:36%"></div></div><div class="delta down">28 → 10</div></div>
+        <div class="authority-row"><div><b>Petrovietnam</b><div class="note">Số nội dung được giao</div></div><div class="barbox"><div class="bar pvn" style="width:100%"></div></div><div class="delta up">12 → 52</div></div>
+        <div class="note" style="margin-top:12px">Các con số trên phản ánh phương án phân quyền được nêu trong quá trình Quốc hội thảo luận dự luật. Cách đọc đúng là: quyết định chuyên môn được đưa gần đơn vị triển khai hơn; không đồng nghĩa Petrovietnam được miễn các cơ chế giám sát, hậu kiểm hay nghĩa vụ tuân thủ.</div>
+      </div>
+      <div class="source-inline"><b>Nguồn:</b> <a href="https://www.pvn.vn/en/dbqh-le-ngoc-son-can-phan-dinh-ro-nhiem-vu-chinh-tri-va-hoat-dong-san-xuat-kinh-doanh-cua-petrovietnam-34756" target="_blank">Petrovietnam — thảo luận về phân quyền và vai trò của Petrovietnam</a>.</div>
+
+      <div class="section-title"><h2>Ưu đãi: khung cũ và phần bổ sung năm 2026</h2><p>Bảng dưới tập trung vào câu hỏi “điểm nào thật sự thay đổi hiệu quả kinh tế của dự án?”.</p></div>
+      <table class="compare">
+        <thead><tr><th>Nội dung</th><th>Khung trước sửa đổi</th><th>Điểm đáng chú ý trong Luật 2026</th><th>Ý nghĩa đối với dòng tiền / doanh nghiệp</th></tr></thead>
+        <tbody>
+          <tr><td><b>Gói ưu đãi đặc biệt</b><br><span class="note">TNDN 25% · thuế XK dầu thô 5% · thu hồi chi phí tối đa 80%</span></td><td><span class="badge b-old">Đã tồn tại</span> Luật 2022 đã quy định các mức này cho hợp đồng dầu khí thuộc diện ưu đãi đặc biệt.</td><td><span class="badge b-new">Kế thừa</span> Luật 2026 tiếp tục sử dụng khung ưu đãi, nhưng đây không phải phần tạo ra thay đổi lớn nhất so với trước.</td><td>Không nên nâng dự báo lợi nhuận chỉ vì nhìn thấy các mức 25% / 5% / 80%; cần xác định dự án cụ thể có đủ điều kiện áp dụng hay không.</td></tr>
+          <tr><td><b>Mỏ cận biên</b><br><span class="note">Mỏ có tài nguyên nhưng hiệu quả thấp</span></td><td>Đã có ưu đãi cho dự án khó, nhưng một số mỏ nhỏ hoặc điều kiện khai thác phức tạp vẫn chưa vượt được ngưỡng hiệu quả.</td><td><span class="badge b-new">Bổ sung đáng chú ý</span> Có cơ chế đề xuất tăng mức thu hồi chi phí tối đa thêm không quá 10% so với mức theo hợp đồng hiện hữu trong trường hợp đáp ứng điều kiện.</td><td>Giúp nhà thầu thu hồi vốn sớm hơn → tăng khả năng mỏ được phê duyệt phát triển → về sau tạo thêm nhu cầu khoan, chế tạo, đường ống và vận hành.</td></tr>
+          <tr><td><b>Gia tăng thu hồi dầu (EOR)</b></td><td>Các giải pháp bơm ép, khoan bổ sung và xử lý mỏ đã được áp dụng, nhưng hiệu quả phụ thuộc chi phí và lượng dầu tăng thêm.</td><td><span class="badge b-new">Bổ sung đáng chú ý</span> Dự án áp dụng giải pháp gia tăng thu hồi có thể được xem xét cơ chế thu hồi chi phí tốt hơn trong giới hạn luật định.</td><td>Tác động trực tiếp hơn đến PVD và dịch vụ giếng khoan vì có thể phát sinh khoan bù, sửa giếng, bơm ép, đo địa vật lý và kiểm tra giếng.</td></tr>
+          <tr><td><b>CCS — thu giữ và lưu trữ CO₂</b></td><td>Chưa có hành lang đầy đủ trong Luật Dầu khí để xử lý chuỗi thu gom, vận chuyển, bơm ép và lưu trữ CO₂.</td><td><span class="badge b-new">Không gian mới</span> Bổ sung cơ sở pháp lý cho CCS, gồm cách ghi nhận chi phí và xử lý doanh thu tín chỉ carbon trong cơ chế dầu khí.</td><td>Mở thêm nhu cầu dài hạn cho khoan giếng bơm ép, đường ống, cải hoán công trình biển và giám sát — nhưng chưa nên đưa vào dự báo cơ sở khi chưa có dự án và hợp đồng cụ thể.</td></tr>
+          <tr><td><b>Phân quyền triển khai</b></td><td>Nhiều nội dung phải đi qua cấp Chính phủ/bộ/ngành, làm tăng thời gian xử lý giữa các bước phát triển dự án.</td><td><span class="badge b-new">Thay đổi có tính hệ thống</span> Tăng số nội dung được giao cho Petrovietnam và giảm số nội dung ở cấp cao hơn.</td><td>Nếu thời gian phê duyệt thực tế giảm, hiệu quả vốn của toàn chuỗi được cải thiện; PVD/PVS hưởng lợi sớm khi dự án chuyển nhanh hơn sang đấu thầu và thi công.</td></tr>
+        </tbody>
+      </table>
+      <div class="source-inline"><b>Nguồn đối chiếu:</b> <a href="https://congbaocdn.chinhphu.vn/CongBaoCP/CongBao/2022/12/38300/42540-1-909-910.pdf" target="_blank">Công báo — Luật Dầu khí 2022</a> · <a href="https://vnexpress.net/quoc-hoi-chot-loat-uu-dai-nham-tang-thu-hut-dau-tu-dau-khi-5112341.html" target="_blank">VnExpress — các bổ sung trong Luật 2026</a>.</div>
+    </section>
+
+    <section class="tab" id="pipeline">
+      <div class="section-title"><h2>Dòng dự án 2026–2030</h2><p>Lọc theo nhóm hưởng lợi. Trục thời gian cho biết <b>khi nào khối lượng công việc có khả năng xuất hiện</b>, không phải dự báo doanh thu chính xác.</p></div>
+      <div class="filterbar">
+        <button class="on" data-filter="all">Tất cả</button><button data-filter="pvd">PVD</button><button data-filter="pvs">PVS</button><button data-filter="pvn">PVN</button>
+      </div>
+      <div class="card timeline">
+        <div class="years" style="grid-template-columns:190px repeat(5,1fr)"><div></div><div>2026</div><div>2027</div><div>2028</div><div>2029</div><div>2030+</div></div>
+        <div class="project-row" data-tags="pvd pvs pvn"><div class="lane"><div class="lane-name">Lô B – Ô Môn</div><div class="cell on pvs"></div><div class="cell on pvd milestone"></div><div class="cell on pvd"></div><div class="cell on pvd"></div><div class="cell on pvd"></div></div><div class="note">2026 là giai đoạn cao điểm thi công EPCI và đường ống; cập nhật tháng 8/2026 cho thấy dòng khí đầu tiên dự kiến trong Q3/2027. Hoạt động khoan và phát triển giếng còn kéo dài sau mốc dòng khí đầu tiên.</div></div>
+        <div class="project-row" data-tags="pvd pvs pvn"><div class="lane"><div class="lane-name">Lạc Đà Vàng</div><div class="cell on pvs milestone"></div><div class="cell on pvd"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="note">Petrovietnam đặt mục tiêu có dòng dầu đầu tiên trong 2026. Tác động ngắn hạn chủ yếu phản ánh các hợp đồng đã triển khai trước Luật 2026.</div></div>
+        <div class="project-row" data-tags="pvd pvs pvn"><div class="lane"><div class="lane-name">Sư Tử Trắng 2B</div><div class="cell on pvn milestone"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="note">Đã ghi nhận dòng khí sớm trong 6T2026. Đây là bằng chứng chu kỳ đầu tư thượng nguồn đã tăng tốc trước ngày luật mới có hiệu lực.</div></div>
+        <div class="project-row" data-tags="pvd pvs pvn"><div class="lane"><div class="lane-name">Cá Voi Xanh</div><div class="cell on pvn milestone"></div><div class="cell on pvs"></div><div class="cell on pvd"></div><div class="cell on pvd"></div><div class="cell on pvd"></div></div><div class="note">Petrovietnam cho biết đang thúc đẩy phương án tái khởi động dự án. Đây là <b>kịch bản tăng thêm</b>, chưa nên xem là khối lượng công việc chắc chắn cho tới khi có quyết định đầu tư và hợp đồng cụ thể.</div></div>
+        <div class="project-row" data-tags="pvd pvs"><div class="lane"><div class="lane-name">Kình Ngư Vàng / Nam Du – U Minh / Hải Sư Vàng…</div><div class="cell on pvs"></div><div class="cell on pvs"></div><div class="cell on pvd"></div><div class="cell on pvd"></div><div class="cell on pvd"></div></div><div class="note">Các cụm dự án này nằm trong danh mục được thúc đẩy. Luật 2026 có ý nghĩa nếu giúp nhóm dự án sau Lô B/Lạc Đà Vàng chuyển nhanh từ nghiên cứu sang phê duyệt và đấu thầu.</div></div>
+        <div class="project-row" data-tags="pvs pvn"><div class="lane"><div class="lane-name">Năng lượng ngoài khơi + CCS</div><div class="cell"></div><div class="cell on pvn"></div><div class="cell on pvs"></div><div class="cell on pvs"></div><div class="cell on pvs milestone"></div></div><div class="note">Đây là câu chuyện dài hạn. Luật mới tạo hành lang pháp lý; doanh thu thực tế còn phụ thuộc nghị định hướng dẫn, mô hình thương mại và việc có dự án được trao thầu hay không.</div></div>
+      </div>
+      <div class="legend"><span><i class="dot pvd"></i>PVD — khoan và dịch vụ giếng</span><span><i class="dot pvs"></i>PVS — EPCI và dịch vụ ngoài khơi</span><span><i class="dot pvn"></i>PVN — mốc chiến lược của dự án</span></div>
+      <div class="source-inline"><b>Nguồn:</b> <a href="https://www.pvn.vn/tong-giam-doc-petrovietnam-le-manh-cuong-petrovietnam-quyet-tam-thuc-hien-muc-tieu-tang-truong-hai-con-so-trong-nam-2026-34341" target="_blank">Petrovietnam — dự án trọng điểm 2026</a> · <a href="https://www.ptsc.com.vn/Data/Sites/1/media/codong/2026/BCTN25%20Annual%20Report%202025.pdf" target="_blank">PTSC — Báo cáo thường niên 2025</a> · <a href="https://cms.baokiemtoan.vn/vi/bai-viet/day-nhanh-tien-do-du-an-dien-o-mon-iii-iv-phat-huy-hieu-qua-chuoi-khi---dien-lo-b" target="_blank">Báo Kiểm toán — tiến độ Lô B – Ô Môn</a>.</div>
+
+      <div class="section-title"><h2>Chất lượng dòng dự án: quan trọng hơn số lượng là dự án đang ở giai đoạn nào</h2></div>
+      <div class="grid g4">
+        <div class="card"><div class="label">Giai đoạn 1</div><h3>Phát hiện tài nguyên</h3><p>Chưa đủ để định giá thành doanh thu. Cần khoan thẩm lượng, xác nhận trữ lượng và xây dựng phương án thương mại.</p></div>
+        <div class="card"><div class="label">Giai đoạn 2</div><h3>FDP / FID</h3><p><b>FDP</b> là kế hoạch phát triển mỏ; <b>FID</b> là quyết định đầu tư cuối cùng. Đây là giai đoạn Luật 2026 có thể tạo giá trị lớn nhất bằng cách giảm thời gian chờ và cải thiện hiệu quả mỏ khó.</p></div>
+        <div class="card"><div class="label">Giai đoạn 3</div><h3>Đấu thầu / trao hợp đồng</h3><p>Dự án bắt đầu chuyển thành khối lượng công việc đã ký của PVD/PVS/PVB. Đây mới là tín hiệu gần doanh thu hơn.</p></div>
+        <div class="card"><div class="label">Giai đoạn 4</div><h3>Thi công / khai thác</h3><p>Lợi nhuận thực tế phụ thuộc tiến độ, giá thuê giàn, hiệu suất sử dụng thiết bị và khả năng kiểm soát chi phí của nhà thầu.</p></div>
+      </div>
+    </section>
+
+    <section class="tab" id="pvd">
+      <div class="section-title"><div class="company-head"><div class="logo-circle pvd">PVD</div><div><h2 style="margin:0">PV Drilling — doanh nghiệp nhạy nhất với số giếng khoan</h2><p style="margin:3px 0;color:var(--muted)">Hưởng lợi trực tiếp khi số chiến dịch khoan tăng; lợi nhuận có đòn bẩy cao theo giá thuê và hiệu suất sử dụng giàn</p></div></div></div>
+      <div class="grid g4">
+        <div class="card"><div class="label">Doanh thu 2025</div><div class="metric">11,55</div><p>nghìn tỷ đồng</p></div>
+        <div class="card"><div class="label">Lợi nhuận sau thuế 2025</div><div class="metric green">1,05</div><p>nghìn tỷ đồng</p></div>
+        <div class="card"><div class="label">Kế hoạch 2026</div><div class="metric">11,19</div><p>nghìn tỷ doanh thu · lợi nhuận sau thuế 0,8 nghìn tỷ</p></div>
+        <div class="card"><div class="label">Hoạt động 6T2026</div><div class="metric orange">&gt;99%</div><p>hiệu suất hoạt động giàn biển; giá thuê bình quân được công bố khoảng 90 nghìn USD/ngày</p></div>
+      </div>
+      <div class="source-inline"><b>Nguồn:</b> <a href="https://www.pvdrilling.com.vn/pv-drilling-hoan-thanh-vuot-ke-hoach-6-thang-dau-nam-2026" target="_blank">PV Drilling — kết quả 6T2026</a> · <a href="https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/tldhcd/2026/Vie/06.%20Bao%20cao%20Ban%20TGD%202025%20Ke%20hoach%202026.pdf" target="_blank">PV Drilling — tài liệu ĐHĐCĐ 2026</a>.</div>
+
+      <div class="section-title"><h2>Cơ chế hưởng lợi</h2></div>
+      <div class="card">
+        <div class="driver"><b>Mỏ cận biên</b><span>Hiệu quả dự án tốt hơn → thêm mỏ có thể được phê duyệt phát triển → tăng số giếng cần khoan.</span><span class="impact high">Rất cao</span></div>
+        <div class="driver"><b>Gia tăng thu hồi dầu (EOR)</b><span>Tăng nhu cầu sửa giếng, khoan bù, khoan bổ sung, đo địa vật lý, thử giếng và các dịch vụ kỹ thuật giếng.</span><span class="impact high">Rất cao</span></div>
+        <div class="driver"><b>Phân quyền cho PVN</b><span>Nếu đấu thầu, ký hợp đồng và phê duyệt kỹ thuật nhanh hơn, khoảng thời gian giàn phải chờ giữa hai chiến dịch có thể giảm.</span><span class="impact high">Cao</span></div>
+        <div class="driver"><b>Mỏ nước sâu / phức tạp</b><span>Tạo nhu cầu cho giàn và dịch vụ kỹ thuật có tiêu chuẩn cao hơn; tuy nhiên không phải mọi giếng nước sâu đều phù hợp với loại giàn tự nâng mà PVD đang sở hữu.</span><span class="impact med">Trung – cao</span></div>
+        <div class="driver"><b>CCS</b><span>Về dài hạn có thể tạo nhu cầu khoan giếng bơm ép CO₂ và giếng giám sát, nhưng hiện chưa nên đưa vào dự báo cơ sở.</span><span class="impact med">Tiềm năng</span></div>
+      </div>
+
+      <div class="section-title"><h2>Đội giàn và mở rộng năng lực</h2></div>
+      <div class="grid g3">
+        <div class="card"><h3>PVD IX</h3><p>Đưa vào vận hành thương mại từ 04/2026, bổ sung năng lực đúng giai đoạn nhu cầu khoan trong nước và khu vực đang cao.</p></div>
+        <div class="card"><h3>PVD X</h3><p>Nhận bàn giao quyền sở hữu 28/07/2026; cần thời gian tái kích hoạt/nâng cấp trước khi tạo doanh thu thương mại đầy đủ.</p></div>
+        <div class="card"><h3>Mức độ phủ hợp đồng</h3><p>Tại thời điểm ĐHĐCĐ 2026, đội giàn có khối lượng công việc tốt cho năm 2026 và một số hợp đồng kéo dài tới 2028, giúp giảm rủi ro giàn trống việc trong ngắn hạn.</p></div>
+      </div>
+
+      <div class="section-title"><h2>Mô phỏng độ nhạy — chỉ số doanh thu đội giàn</h2><p>Mô hình minh họa để hiểu đòn bẩy hoạt động, không phải dự báo doanh thu.</p></div>
+      <div class="grid g2">
+        <div class="card slider-card">
+          <div class="slider-row"><label>Giá thuê giàn tự nâng (USD/ngày)</label><b id="pvdRateVal">90,000</b></div><input id="pvdRate" type="range" min="75000" max="125000" step="2500" value="90000">
+          <div class="slider-row"><label>Hiệu suất sử dụng giàn</label><b id="pvdUtilVal">95%</b></div><input id="pvdUtil" type="range" min="75" max="100" step="1" value="95">
+          <div class="slider-row"><label>Số giàn tự nâng sở hữu đang hoạt động</label><b id="pvdRigsVal">6</b></div><input id="pvdRigs" type="range" min="5" max="7" step="1" value="6">
+          <div class="outbox"><div class="label">Chỉ số doanh thu so với kịch bản cơ sở</div><div class="outnum" id="pvdIndex">100</div><div class="note">Cơ sở = 90 nghìn USD/ngày · hiệu suất 95% · 6 giàn hoạt động.</div></div>
+        </div>
+        <div class="callout warn"><strong>Điều cần theo dõi nhất:</strong><br><br>• Luật mới hỗ trợ <b>nhu cầu khoan</b>, nhưng PVD vẫn chịu ảnh hưởng lớn từ nguồn cung giàn trong khu vực và giá thuê giàn.<br>• Nếu nhiều giàn nhàn rỗi từ Trung Đông dịch chuyển sang Đông Nam Á, khả năng tăng giá thuê có thể suy yếu.<br>• Do chi phí cố định của giàn cao, hiệu suất sử dụng giảm vài điểm phần trăm có thể làm lợi nhuận giảm nhanh hơn doanh thu.</div>
+      </div>
+    </section>
+
+    <section class="tab" id="pvs">
+      <div class="section-title"><div class="company-head"><div class="logo-circle pvs">PVS</div><div><h2 style="margin:0">PTSC / PVS — phạm vi hưởng lợi rộng nhất từ đầu tư ngoài khơi</h2><p style="margin:3px 0;color:var(--muted)">EPCI (thiết kế – mua sắm – xây dựng/chế tạo – lắp đặt), kho nổi, vận hành bảo dưỡng và năng lượng ngoài khơi</p></div></div></div>
+      <div class="grid g4">
+        <div class="card"><div class="label">Doanh thu 2025</div><div class="metric">33,79</div><p>nghìn tỷ đồng · mức cao nhất lịch sử PTSC</p></div>
+        <div class="card"><div class="label">Kế hoạch doanh thu 2026</div><div class="metric">33,0</div><p>nghìn tỷ đồng</p></div>
+        <div class="card"><div class="label">Ước thực hiện 6T2026</div><div class="metric green">18,02</div><p>nghìn tỷ doanh thu · tăng 29,2% so với cùng kỳ</p></div>
+        <div class="card"><div class="label">Ước LNTT 6T2026</div><div class="metric orange">1,01</div><p>nghìn tỷ đồng · tăng 20,9% so với cùng kỳ</p></div>
+      </div>
+      <div class="source-inline"><b>Nguồn:</b> <a href="https://www.ptsc.com.vn/tin-tuc/tin-ptsc-1/san-xuat-kinh-doanh/dhdcd-ptsc-2026-ptsc-khang-dinh-vi-the-sau-nam-kinh-doanh-ky-luc-huong-toi-muc-tieu-nang-cao-nang-luc-canh-tranh-trong-khu-vuc" target="_blank">PTSC — ĐHĐCĐ 2026</a> · <a href="https://petrovietnam.petrotimes.vn/ptsc-hoan-thanh-vuot-muc-nhieu-chi-tieu-quan-tri-6-thang-dau-nam-2026-743517.html" target="_blank">PetroTimes/PTSC — 6T2026</a>.</div>
+
+      <div class="section-title"><h2>Cơ chế hưởng lợi</h2></div>
+      <div class="card">
+        <div class="driver"><b>Nhiều dự án được phê duyệt đầu tư hơn</b><span>Mỗi dự án phát triển mỏ thường kéo theo chân đế, khối thượng tầng, đường ống, hệ thống dưới biển, vận chuyển và lắp đặt.</span><span class="impact high">Rất cao</span></div>
+        <div class="driver"><b>Hạ tầng dùng chung</b><span>Kết nối mỏ vệ tinh vào hạ tầng hiện hữu, đường ống và trạm ngoài khơi giúp tăng quy mô công việc mà không nhất thiết phải xây một hệ thống hoàn toàn mới.</span><span class="impact high">Rất cao</span></div>
+        <div class="driver"><b>Năng lượng ngoài khơi</b><span>Luật mở thêm hành lang để năng lực chế tạo và lắp đặt ngoài khơi được sử dụng cho các công trình năng lượng mới.</span><span class="impact high">Cao dài hạn</span></div>
+        <div class="driver"><b>CCS</b><span>Chuỗi thu gom – vận chuyển – lưu trữ CO₂ có thể cần đường ống, cải hoán giàn, chế tạo thiết bị và vận hành bảo dưỡng.</span><span class="impact med">Cao dài hạn</span></div>
+        <div class="driver"><b>Phân quyền cho PVN</b><span>Nếu quá trình phê duyệt thiết kế và trao hợp đồng nhanh hơn, khối lượng công việc đã ký có thể chuyển sang thi công sớm hơn.</span><span class="impact med">Trung – cao</span></div>
+      </div>
+
+      <div class="section-title"><h2>Vì sao chu kỳ hưởng lợi của PVS có thể dài hơn PVD?</h2></div>
+      <div class="grid g3">
+        <div class="card"><h3>1. Công việc EPCI ở giai đoạn xây dựng</h3><p>PVS bắt đầu ghi nhận doanh thu khi dự án bước vào thi công, tức trước khi có dòng dầu/khí đầu tiên. Lô B là ví dụ rõ cho chu kỳ công việc kéo dài nhiều năm.</p></div>
+        <div class="card"><h3>2. Tài sản nổi và vận hành bảo dưỡng</h3><p>FSO/FPSO (kho nổi chứa/xử lý và xuất dầu) cùng dịch vụ vận hành bảo dưỡng có thể tạo dòng việc kéo dài sau khi giai đoạn xây dựng kết thúc.</p></div>
+        <div class="card"><h3>3. Thị trường năng lượng mới</h3><p>Điện gió ngoài khơi, cáp ngầm, CCS và các hạ tầng năng lượng mới có thể mở rộng thị trường dịch vụ của PVS ngoài dầu khí truyền thống, nhưng chỉ nên định giá khi có dự án và hợp đồng cụ thể.</p></div>
+      </div>
+
+      <div class="section-title"><h2>Mô phỏng độ nhạy — chỉ số cơ hội lợi nhuận từ khối lượng công việc</h2><p>Mô hình minh họa mức nhạy với tốc độ thực hiện hợp đồng và biên lợi nhuận.</p></div>
+      <div class="grid g2">
+        <div class="card slider-card">
+          <div class="slider-row"><label>Tốc độ thực hiện khối lượng công việc</label><b id="pvsConvVal">100%</b></div><input id="pvsConv" type="range" min="70" max="140" step="5" value="100">
+          <div class="slider-row"><label>Biên lợi nhuận gộp EPCI</label><b id="pvsMarginVal">7.5%</b></div><input id="pvsMargin" type="range" min="4" max="12" step="0.5" value="7.5">
+          <div class="slider-row"><label>Hệ số đơn hàng năng lượng mới</label><b id="pvsNewVal">1.0x</b></div><input id="pvsNew" type="range" min="0" max="2" step="0.1" value="1">
+          <div class="outbox"><div class="label">Chỉ số cơ hội lợi nhuận so với kịch bản cơ sở</div><div class="outnum" id="pvsIndex">100</div><div class="note">Cơ sở = tốc độ thực hiện 100% · biên gộp 7,5% · hệ số đơn hàng năng lượng mới 1,0 lần.</div></div>
+        </div>
+        <div class="callout warn"><strong>Rủi ro chính không chỉ là “có hợp đồng hay không”, mà là chất lượng hợp đồng.</strong><br><br>EPCI có thể làm doanh thu tăng rất nhanh nhưng biên lợi nhuận vẫn mỏng. Với PVS, cần theo dõi đồng thời <b>giá trị hợp đồng × biên khi thực hiện × nhu cầu vốn lưu động</b>, thay vì chỉ nhìn tăng trưởng doanh thu.</div>
+      </div>
+    </section>
+
+    <section class="tab" id="sector">
+      <div class="section-title"><h2>Ngoài PVD và PVS, doanh nghiệp nào còn hưởng lợi?</h2><p>Mức hưởng lợi phụ thuộc vị trí trong chuỗi giá trị. Dịch vụ thượng nguồn thường nhận đơn hàng trước; khí, vận tải và lọc hóa dầu hưởng lợi muộn hơn hoặc gián tiếp hơn.</p></div>
+      <div class="grid g2">
+        <div class="card company-card high"><h3>GAS — PV GAS</h3><div class="directness"><b>Mức trực tiếp:</b><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span>Trung bình – cao, nhưng đến muộn hơn</span></div><p><b>Cơ chế:</b> khi các mỏ khí mới đi vào khai thác, PV GAS có cơ hội tăng sản lượng khí qua hệ thống thu gom, đường ống và xử lý; đồng thời mở rộng hạ tầng LNG để bù suy giảm nguồn khí nội địa.</p><p><b>Điểm cần phân biệt:</b> Luật Dầu khí hỗ trợ nguồn cung thượng nguồn, nhưng tăng trưởng của GAS còn phụ thuộc mạnh vào tiến độ Lô B – Ô Môn, các nhà máy điện nhận khí, giá LNG và khả năng khai thác hạ tầng. Hợp đồng LNG dài hạn 2027–2031 là động lực riêng, không nên quy hoàn toàn cho luật mới.</p><div class="source-inline"><b>Nguồn:</b> <a href="https://www.pvgas.com.vn/bai-viet/dhdcd-nam-2026-pv-gas-lap-ky-luc-doanh-thu-tuong-duong-11-gdp-ca-nuoc-san-sang-buoc-vao-chu-ky-tang-truong-moi" target="_blank">PV GAS — ĐHĐCĐ 2026</a> · <a href="https://www.pvgas.com.vn/bai-viet/pv-gas-ky-hop-dong-mua-lng-dinh-han-dau-tien-cua-viet-nam-giai-doan-2027-2031" target="_blank">PV GAS — hợp đồng LNG 2027–2031</a>.</div></div>
+
+        <div class="card company-card high"><h3>PVB — PV Coating</h3><div class="directness"><b>Mức trực tiếp:</b><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>Cao nhưng theo từng dự án</span></div><p><b>Cơ chế:</b> dự án khí mới cần đường ống nội mỏ, đường ống biển và đường ống bờ; PVB hưởng lợi ở khâu bọc chống ăn mòn, bọc bê tông gia trọng và các dịch vụ liên quan.</p><p><b>Điểm cần lưu ý:</b> PVB có tính “theo dự án” rất cao. Lô B đã tạo khối lượng công việc lớn từ trước Luật 2026; tác động mới của luật sẽ thể hiện nếu sau Lô B xuất hiện thêm các tuyến ống từ Sư Tử Trắng, Cá Voi Xanh hoặc các mỏ khí khác. Vì vậy cần nhìn vào <b>khả năng bổ sung hợp đồng sau khi khối lượng công việc hiện tại hoàn thành</b>.</p><div class="source-inline"><b>Nguồn:</b> <a href="https://pvcoating.vn/tin-cong-ty/pvcoating-dhdcd-2026.html" target="_blank">PV Coating — ĐHĐCĐ 2026</a> · <a href="https://pvcoating.vn/tin-cong-ty/khoi-cong-hd-boc-ong-pc1-va-pc2-du-an-lo-b-o-mon.html" target="_blank">PV Coating — bọc ống Lô B – Ô Môn</a>.</div></div>
+
+        <div class="card company-card med"><h3>PVT — PVTrans</h3><div class="directness"><b>Mức trực tiếp:</b><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span>Trung bình, chủ yếu gián tiếp</span></div><p><b>Cơ chế:</b> quy mô sản xuất, chế biến và kinh doanh dầu/LPG/LNG lớn hơn có thể tăng nhu cầu vận tải biển, kho nổi và dịch vụ logistics. PVT cũng có khả năng hưởng lợi từ việc Petrovietnam mở rộng chuỗi giá trị năng lượng.</p><p><b>Nhưng:</b> kết quả của PVT vẫn chịu ảnh hưởng lớn hơn từ cước vận tải quốc tế, cung–cầu tàu, hiệu suất đội tàu và chiến lược đầu tư tàu mới. Luật Dầu khí là yếu tố hỗ trợ nhu cầu dài hạn, không phải biến số lợi nhuận chính trong ngắn hạn.</p><div class="source-inline"><b>Nguồn:</b> <a href="https://www.pvtrans.vn/blog/tin-hoat-ong-pvtrans-11/post/pvtrans-at-muc-tieu-doanh-thu-16-500-ty-ong-tiep-tuc-gia-tang-quy-mo-van-tai-5553" target="_blank">PVTrans — ĐHĐCĐ 2026</a> · <a href="https://pvtrans.vn/blog/tin-hoat-ong-pvtrans-11/post/pvtrans-tiep-nhan-them-01-tau-moi-tang-cuong-nang-luc-van-tai-quoc-te-5637" target="_blank">PVTrans — mở rộng đội tàu 2026</a>.</div></div>
+
+        <div class="card company-card low"><h3>BSR — Lọc hóa dầu Dung Quất</h3><div class="directness"><b>Mức trực tiếp:</b><span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>Thấp – trung bình</span></div><p><b>Cơ chế:</b> nếu nguồn dầu trong nước được duy trì tốt hơn, BSR có thêm lựa chọn nguyên liệu nội địa; về dài hạn, CCS và định hướng trung tâm lọc hóa dầu – năng lượng có thể tạo thêm cơ hội tích hợp.</p><p><b>Nhưng:</b> lợi nhuận BSR vẫn phụ thuộc chủ yếu vào chênh lệch giá sản phẩm – dầu thô, cơ cấu nguyên liệu, công suất vận hành và Dự án Nâng cấp Mở rộng Dung Quất. Vì vậy Luật Dầu khí 2026 chỉ là <b>động lực thứ cấp</b>, không phải luận điểm chính của BSR.</p><div class="source-inline"><b>Nguồn:</b> <a href="https://www.bsr.com.vn/vi/w/dhdcd-bsr-2026-buoc-chuyen-minh-manh-me-khang-dinh-doanh-nghiep-tru-cot-cua-linh-vuc-loc-hoa-dau-viet-nam" target="_blank">BSR — ĐHĐCĐ 2026</a> · <a href="https://bsr.com.vn/vi/web/bsr/w/dong-luc-moi-cho-bsr-trien-khai-hop-dong-epc-du-an-nang-cap-mo-rong-nmld-dung-quat" target="_blank">BSR — Nâng cấp Mở rộng Dung Quất</a>.</div></div>
+      </div>
+
+      <div class="section-title"><h2>So sánh mức hưởng lợi trong chuỗi</h2><p>Điểm 1–5 là đánh giá định tính về mức độ liên quan đến Luật 2026, không phải khuyến nghị đầu tư.</p></div>
+      <div class="matrix">
+        <div class="head"></div><div class="head">2026–27</div><div class="head">2027–28</div><div class="head">2029+</div><div class="head">Động lực chính</div>
+        <div class="name">PVN / PVEP</div><div class="heat3">3</div><div class="heat5">5</div><div class="heat5">5</div><div>Phê duyệt dự án, bổ sung trữ lượng, tăng sản lượng</div>
+        <div class="name">PVD</div><div class="heat4">4</div><div class="heat5">5</div><div class="heat4">4</div><div>Số giếng khoan, giá thuê giàn, dịch vụ giếng, EOR</div>
+        <div class="name">PVS</div><div class="heat5">5</div><div class="heat5">5</div><div class="heat5">5</div><div>Hợp đồng EPCI + năng lượng ngoài khơi + CCS</div>
+        <div class="name">PVB</div><div class="heat4">4</div><div class="heat4">4</div><div class="heat3">3</div><div>Nhu cầu bọc ống theo từng dự án khí</div>
+        <div class="name">GAS</div><div class="heat2">2</div><div class="heat3">3</div><div class="heat4">4</div><div>Sản lượng khí qua hệ thống + đầu tư hạ tầng</div>
+        <div class="name">PVT</div><div class="heat2">2</div><div class="heat3">3</div><div class="heat3">3</div><div>Vận tải dầu, LPG/LNG và dịch vụ kho nổi</div>
+        <div class="name">BSR</div><div class="heat1">1</div><div class="heat2">2</div><div class="heat2">2</div><div>Tác động gián tiếp qua nguồn nguyên liệu và hệ sinh thái năng lượng</div>
+      </div>
+
+      <div class="section-title"><h2>Trình tự hưởng lợi theo thời gian</h2></div>
+      <div class="grid g3">
+        <div class="card"><div class="label">Sớm hơn</div><h3>PVS / PVD / PVB</h3><p>Doanh nghiệp dịch vụ bắt đầu ghi nhận công việc khi dự án được đấu thầu và thi công, tức trước khi mỏ tạo sản lượng thương mại.</p></div>
+        <div class="card"><div class="label">Trung hạn</div><h3>PVN / PVEP + GAS</h3><p>Khi dòng dầu/khí đầu tiên chuyển thành sản lượng ổn định, lợi ích dịch từ hợp đồng dịch vụ sang sản lượng, hạ tầng và dòng tiền vận hành.</p></div>
+        <div class="card"><div class="label">Gián tiếp / dài hạn</div><h3>PVT + BSR</h3><p>Hưởng lợi khi quy mô vận tải, chế biến và chuỗi năng lượng mở rộng; tuy nhiên biến số thị trường riêng của từng ngành vẫn có trọng số lớn hơn Luật Dầu khí.</p></div>
+      </div>
+
+      <div class="section-title"><h2>Kết luận nhanh</h2></div>
+      <div class="grid g2">
+        <div class="callout"><strong>Nhóm hưởng lợi trực tiếp nhất:</strong> PVD, PVS và PVB — vì luật có thể làm tăng số dự án chuyển sang giai đoạn đấu thầu/thi công. Trong đó PVD nhạy với số giếng, PVS nhạy với tổng vốn đầu tư ngoài khơi, PVB nhạy với số dự án có tuyến ống.</div>
+        <div class="callout"><strong>Nhóm hưởng lợi sau hoặc gián tiếp:</strong> GAS, PVT và BSR. Với nhóm này, Luật 2026 là điều kiện hỗ trợ; cần kết hợp thêm tiến độ hạ tầng, sản lượng thực tế, giá hàng hóa và hiệu quả kinh tế riêng của từng ngành.</div>
+      </div>
+    </section>
+
+    <section class="tab" id="risks">
+      <div class="section-title"><h2>Rủi ro / điều kiện khiến luận điểm không diễn ra như kỳ vọng</h2><p>Luật tạo điều kiện cần, không bảo đảm mọi dự án sẽ được phê duyệt và sinh lời.</p></div>
+      <div class="grid g2">
+        <div class="card risk"><h3>1. Luật chỉ có hiệu lực từ 01/03/2027</h3><p>Tác động trong 2026 chủ yếu nằm ở kỳ vọng. Tốc độ thực thi còn phụ thuộc nghị định, thông tư và quy trình nội bộ sau khi luật có hiệu lực.</p></div>
+        <div class="card risk"><h3>2. Quyết định đầu tư vẫn phụ thuộc hiệu quả kinh tế</h3><p>Dù ưu đãi tốt hơn, giá dầu/khí, vốn đầu tư, rủi ro địa chất, đầu ra sản phẩm và khả năng thu xếp vốn vẫn có thể khiến dự án bị lùi.</p></div>
+        <div class="card risk"><h3>3. Lô B cần đồng bộ toàn chuỗi khí – điện</h3><p>Có dòng khí đầu tiên chưa đồng nghĩa toàn bộ công suất được tiêu thụ nếu đường ống, nhà máy điện và các hợp đồng mua bán khí/điện không đồng bộ.</p></div>
+        <div class="card risk"><h3>4. PVD vẫn chịu chu kỳ cung – cầu giàn khu vực</h3><p>Nếu giàn nhàn rỗi từ các khu vực khác chuyển sang Đông Nam Á, giá thuê hoặc hiệu suất sử dụng giàn có thể giảm dù nhu cầu khoan trong nước tăng.</p></div>
+        <div class="card risk"><h3>5. PVS chịu rủi ro biên lợi nhuận và vốn lưu động</h3><p>Hợp đồng EPCI lớn có thể đẩy doanh thu tăng mạnh nhưng không đảm bảo lợi nhuận tương ứng; trượt giá vật tư, mua sắm và phát sinh thay đổi thiết kế có thể ảnh hưởng biên.</p></div>
+        <div class="card risk"><h3>6. Phân quyền phải đi cùng cơ chế giám sát</h3><p>Quyền quyết định lớn hơn chỉ tạo giá trị nếu đi kèm quy trình minh bạch, hậu kiểm rõ và tách bạch giữa vai trò đại diện nước chủ nhà với hoạt động kinh doanh.</p></div>
+      </div>
+      <div class="source-inline"><b>Nguồn nền tảng:</b> <a href="https://petrovietnam.petrotimes.vn/quoc-hoi-thong-qua-luat-dau-khi-sua-doi-744861-744861.html" target="_blank">PetroTimes — Luật Dầu khí (sửa đổi)</a> · các rủi ro doanh nghiệp được tổng hợp từ công bố của PVD, PTSC, PV GAS và tiến độ dự án Lô B.</div>
+
+      <div class="section-title"><h2>Danh sách chỉ báo nên theo dõi mỗi quý</h2></div>
+      <div class="card">
+        <p>✓ Số <b>FDP/FID</b> mới: dự án nào chuyển từ nghiên cứu sang kế hoạch phát triển mỏ / quyết định đầu tư cuối cùng.</p>
+        <p>✓ Số giếng và gói thầu giàn tại Việt Nam; giá thuê và hiệu suất sử dụng giàn tại Đông Nam Á.</p>
+        <p>✓ PVD: mức độ phủ hợp đồng của PVD IX/X và số ngày giàn trống giữa các chiến dịch.</p>
+        <p>✓ PVS: giá trị hợp đồng mới, tỷ trọng EPCI, biên lợi nhuận gộp và khả năng thu tiền từ dự án.</p>
+        <p>✓ PVB: tiến độ hoàn thành Lô B và khả năng có hợp đồng bọc ống tiếp theo để tránh khoảng trống doanh thu sau dự án.</p>
+        <p>✓ Lô B – Ô Môn: tiến độ khoan, đường ống, dòng khí đầu tiên và tiến độ các nhà máy điện Ô Môn III/IV.</p>
+        <p>✓ Cá Voi Xanh và các mỏ cận biên: có chuyển thành quyết định đầu tư/hợp đồng thật hay chỉ dừng ở mục tiêu.</p>
+        <p>✓ Nghị định hướng dẫn Luật 2026: tiêu chí mỏ cận biên, cơ chế EOR, CCS và phạm vi thẩm quyền của Petrovietnam.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">Bảng phân tích phục vụ nghiên cứu đầu tư, không phải khuyến nghị mua/bán. Các điểm đánh giá và mô phỏng độ nhạy chỉ mang tính minh họa, không phải dự báo tài chính. Cập nhật dữ liệu: 24/08/2026.</div>
+</div>
+<script>
+const btns=[...document.querySelectorAll('.tabbtn')];
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:document.querySelector('.tabs').offsetTop-4,behavior:'smooth'});}));
+
+document.querySelectorAll('.filterbar button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filterbar button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  const f=b.dataset.filter; document.querySelectorAll('.project-row').forEach(r=>{r.classList.toggle('hidden',f!=='all'&&!r.dataset.tags.includes(f));});
+}));
+
+function fmt(n){return Number(n).toLocaleString('en-US')}
+const pr=document.getElementById('pvdRate'), pu=document.getElementById('pvdUtil'), pg=document.getElementById('pvdRigs');
+function calcPVD(){
+ const rate=+pr.value, util=+pu.value, rigs=+pg.value;
+ document.getElementById('pvdRateVal').textContent=fmt(rate); document.getElementById('pvdUtilVal').textContent=util+'%'; document.getElementById('pvdRigsVal').textContent=rigs;
+ const idx=(rate/90000)*(util/95)*(rigs/6)*100; document.getElementById('pvdIndex').textContent=Math.round(idx);
+}
+[pr,pu,pg].forEach(x=>x.addEventListener('input',calcPVD)); calcPVD();
+
+const pc=document.getElementById('pvsConv'), pm=document.getElementById('pvsMargin'), pn=document.getElementById('pvsNew');
+function calcPVS(){
+ const conv=+pc.value, margin=+pm.value, nw=+pn.value;
+ document.getElementById('pvsConvVal').textContent=conv+'%'; document.getElementById('pvsMarginVal').textContent=margin.toFixed(1)+'%'; document.getElementById('pvsNewVal').textContent=nw.toFixed(1)+'x';
+ const core=(conv/100)*(margin/7.5)*85; const option=(nw/1)*15; document.getElementById('pvsIndex').textContent=Math.round(core+option);
+}
+[pc,pm,pn].forEach(x=>x.addEventListener('input',calcPVS)); calcPVS();
+</script>
+</body>
+</html>
